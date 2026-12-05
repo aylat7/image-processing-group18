@@ -60,7 +60,11 @@ IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 # Dataset images are tightly cropped around the hand, so the hand should fill the box.
 BOX_CENTER = (0.70, 0.50)                 # (x, y) as fraction of width / height
 BOX_SIZE = 0.55                           # side length as fraction of frame height
-MIRROR_WEBCAM = True                      # flip preview like a mirror (selfie view)
+MIRROR_WEBCAM = True                      # flip the on-screen PREVIEW like a mirror (selfie view)
+# The models never see the mirrored image: crop_box() flips the crop back to the camera's own view.
+# The dataset photos are unmirrored (L's thumb points to the image's right), and training never
+# flips images, so a mirrored crop turns a right hand into a left hand. Confirmed live (Dec 5):
+# ResNet18 recognises right-hand signs far better with the unmirrored crop.
 
 
 # ---------------------------------------------------------------------------
@@ -97,14 +101,19 @@ def box_coords(frame_shape) -> tuple[int, int, int, int]:
 
 
 def orient_frame(frame: np.ndarray) -> np.ndarray:
-    """Apply the webcam orientation used everywhere (capture tool AND app)."""
+    """Orientation of the on-screen preview (capture tool AND app). Use crop_box() for model input."""
     return cv2.flip(frame, 1) if MIRROR_WEBCAM else frame
 
 
 def crop_box(frame: np.ndarray) -> np.ndarray:
-    """Cut the fixed hand box out of a webcam frame (BGR in, BGR out)."""
+    """Cut the hand box out of a frame from orient_frame(), in the CAMERA'S OWN (unmirrored) view.
+
+    This is what the models see and what capture.py saves, so webcam images match the
+    unmirrored dataset photos. The box is the one drawn on the preview (BGR in, BGR out).
+    """
     x1, y1, x2, y2 = box_coords(frame.shape)
-    return frame[y1:y2, x1:x2].copy()
+    crop = frame[y1:y2, x1:x2]
+    return cv2.flip(crop, 1) if MIRROR_WEBCAM else crop.copy()
 
 
 def load_split(name: str):

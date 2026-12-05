@@ -8,6 +8,16 @@ J and Z use the held end pose of each letter.
 
 **Train on Google Colab → export weights → run the webcam app locally.**
 
+## Results so far
+Dataset test split (1,872 images, 72 per letter). Settings were chosen on the validation split only.
+
+| Model | Test accuracy | Test macro-F1 | 24 static letters |
+|---|---|---|---|
+| HOG + linear SVM (C = 0.1) | 0.723 | 0.717 | 72.0% |
+| ResNet18 (fine-tuned) | 0.969 | 0.969 | 97.3% |
+
+Webcam test results (by lighting × background) and CPU time per frame: *coming in the final report.*
+
 ## Team
 | Member | Role |
 |---|---|
@@ -28,7 +38,9 @@ J and Z use the held end pose of each letter.
 │   └── 4_compare.ipynb        # metrics, confusion matrices, timing
 ├── app/                   # run locally
 │   ├── capture.py             # collect + label our own webcam images
-│   └── webcam_app.py          # live demo
+│   ├── webcam_app.py          # live demo
+│   ├── predictors.py          # loads both models (used by the app and the benchmark)
+│   └── benchmark.py           # CPU time per image for both models
 ├── models/                # hog_svm.joblib, resnet18.pt (from Drive, not in git)
 ├── results/               # figures and tables for the reports
 └── data/                  # images on Google Drive, not in git (see data/README.md)
@@ -36,13 +48,18 @@ J and Z use the held end pose of each letter.
 
 ## How to run
 
-### What to run right now (Phase 1)
-| Notebook | What it does | Time |
-|---|---|---|
-| `notebooks/1_prepare_data.ipynb` | Inspects the dataset: counts, sample images, J/Z vs I/D, near-duplicate check, brightness/blur, what each model's input looks like. Findings are at the bottom. | ~1 min |
-| `notebooks/3_resnet18.ipynb` | GPU smoke test: loads pretrained ResNet18 with a 26-letter head, trains 10 steps (loss should fall from ~3.4 to ~0.1), saves and reloads the weights. | ~30 s CPU, seconds on GPU |
+### What each part does
+| Step | Run | Where | Output |
+|---|---|---|---|
+| Inspect data, make splits | `notebooks/1_prepare_data.ipynb` | Colab or local | `data/splits/*.csv` |
+| Train HOG + SVM | `notebooks/2_hog_svm.ipynb` | Colab | `models/hog_svm.joblib` |
+| Train ResNet18 | `notebooks/3_resnet18.ipynb` (T4 GPU) | Colab | `models/resnet18.pt` |
+| Record webcam images | `python app/capture.py ...` | local | `data/webcam_train/`, `data/webcam_test/` |
+| Live demo | `python app/webcam_app.py` | local | — |
+| CPU timing | `python app/benchmark.py` | local | `results/timing/` |
+| Compare both models | `notebooks/4_compare.ipynb` | local | `results/figures/` |
 
-`2_hog_svm.ipynb` and `4_compare.ipynb` only have section headings for now (Phase 3).
+The trained models are on the shared Drive, not in git. Download them into `models/` before running the app.
 
 ### Option A: Google Colab (training)
 One-time setup:
@@ -86,12 +103,28 @@ jupyter notebook                   # opens in your browser → notebooks/ → op
 ```
 Or in **VS Code**: open the folder, open a notebook, **Select Kernel → `.venv`**, then **Run All**.
 
-### Later phases
-| Phase | Run | Where |
-|---|---|---|
-| 2 | `1_prepare_data.ipynb` (subset + splits) · `python app/capture.py` | Colab · local |
-| 3 | `2_hog_svm.ipynb` · `3_resnet18.ipynb` → download models into `models/` | Colab |
-| 4 | `python app/webcam_app.py` · `4_compare.ipynb` | local |
+### Webcam app
+Put your hand inside the green box so it fills it. Runs whichever models are in `models/`.
+```bash
+python app/webcam_app.py                 # both models side by side
+python app/webcam_app.py --model cnn     # one model
+python app/webcam_app.py --camera 1      # if the wrong camera opens
+```
+The preview is mirrored like a selfie, but the models see the camera's own (unmirrored) view,
+because the dataset photos are unmirrored. `capture.py` saves crops the same way.
+
+Keys: **1** HOG + SVM · **2** ResNet18 · **B** both · **M** show the models a mirrored crop (comparison only) ·
+**P** pause · **S** screenshot to `results/figures/` · **ESC** quit.
+HOG + SVM shows a score, not a probability, because the linear SVM is not calibrated.
+On macOS, allow camera access for Terminal / VS Code in System Settings → Privacy & Security → Camera.
+
+### CPU timing
+Needs the dataset in `data/raw/asl_raw/` (see above).
+```bash
+python app/benchmark.py --tag <your_laptop>    # 300 test images, one at a time
+```
+Writes `results/timing/cpu_timing_<tag>.json` (summary + machine info) and `.csv` (every image).
+Run both models on the same laptop so the times are comparable.
 
 ## Rules
 1. All image preprocessing goes through `common.py`, in training **and** in the app.
