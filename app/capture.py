@@ -153,11 +153,18 @@ def main():
     burst, last_burst = False, 0.0
     clip, clip_start = None, 0.0
 
+    fails = 0
     while True:
         ok, frame = cap.read()
-        if not ok:
-            status = "Camera read failed"
-            break
+        if not ok or frame is None:
+            # macOS cameras sometimes drop a frame: skip it, and quit only if the camera really stopped
+            fails += 1
+            if fails >= 60:
+                print("Camera stopped sending frames. Try --camera 1, or close other apps using the camera.")
+                break
+            cv2.waitKey(30)
+            continue
+        fails = 0
         frame = common.orient_frame(frame)
         crop = common.crop_box(frame)
         now = time.time()
