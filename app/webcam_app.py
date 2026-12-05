@@ -18,6 +18,7 @@ Keys:
     1 / 2      HOG + SVM / ResNet18
     B          both side by side
     TAB        cycle HOG -> CNN -> both
+    M          show the models a MIRRORED crop instead (comparison only; the default is right)
     P          pause (freeze the frame)
     S          screenshot to results/figures/demo_<model>_<time>.png
     ESC / Q    quit
@@ -123,7 +124,7 @@ def model_input_view(crop, mode, size=120):
     return cv2.resize(v, (size, size), interpolation=cv2.INTER_NEAREST)
 
 
-def draw(frame, crop, tracks, mode, fps, min_conf, paused, status):
+def draw(frame, crop, tracks, mode, fps, min_conf, paused, status, flip=False):
     view = frame.copy()
     x1, y1, x2, y2 = common.box_coords(frame.shape)
     cv2.rectangle(view, (x1, y1), (x2, y2), GREEN, 2)
@@ -142,8 +143,8 @@ def draw(frame, crop, tracks, mode, fps, min_conf, paused, status):
             view[ty:ty + 120, tx:tx + 120] = thumb
             text(view, f"{k} input", (tx, ty - 6), 0.45, WHITE)
 
-    keys = "1 HOG  2 CNN  B both  TAB cycle  P pause  S screenshot  ESC quit"
-    text(view, f"{fps:4.1f} FPS" + ("   PAUSED" if paused else "") + (f"   {status}" if status else ""),
+    keys = "1 HOG  2 CNN  B both  TAB cycle  M mirror input  P pause  S screenshot  ESC quit"
+    text(view, f"{fps:4.1f} FPS   model input: {'MIRRORED (test)' if flip else 'camera view'}" + ("   PAUSED" if paused else "") + (f"   {status}" if status else ""),
          (10, h - 30), 0.5, ORANGE if paused else WHITE)
     text(view, keys, (10, h - 10), 0.45, GRAY)
     return view
@@ -174,18 +175,27 @@ def run_webcam(args, models):
                  "(macOS: allow camera access for your terminal / VS Code in System Settings > Privacy.)")
     cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)
 
-    frame = crop = None
+    frame = crop = base = None
+    flip = args.flip_input
     paused, status, status_until = False, "", 0.0
     fps, last_t = 0.0, time.perf_counter()
 
+    fails = 0
     while True:
         if not paused or frame is None:
             ok, raw = cap.read()
-            if not ok:
-                print("Camera read failed.")
-                break
+            if not ok or raw is None:
+                # macOS cameras (and Continuity Camera) sometimes drop a frame: skip it, give up only if it persists
+                fails += 1
+                if fails >= 60:
+                    print("Camera stopped sending frames. Try --camera 1, or close other apps using the camera.")
+                    break
+                cv2.waitKey(30)
+                continue
+            fails = 0
             frame = common.orient_frame(raw)
-            crop = common.crop_box(frame)
+            base = common.crop_box(frame)
+            crop = cv2.flip(base, 1) if flip else base
             active = ("hog", "cnn") if mode == "both" else (mode,)
             for k in active:
                 if k in tracks:
@@ -197,7 +207,7 @@ def run_webcam(args, models):
         if status and now > status_until:
             status = ""
 
-        view = draw(frame, crop, tracks, mode, fps, args.min_conf, paused, status)
+        view = draw(frame, crop, tracks, mode, fps, args.min_conf, paused, status, flip)
         cv2.imshow(WINDOW, view)
 
         key = cv2.waitKey(1) & 0xFF
@@ -216,6 +226,16 @@ def run_webcam(args, models):
             new_mode = MODES[(MODES.index(mode) + 1) % len(MODES)]
             while new_mode != "both" and new_mode not in models:
                 new_mode = MODES[(MODES.index(new_mode) + 1) % len(MODES)]
+        elif key in (ord("m"), ord("M")):
+            flip = not flip
+            crop = cv2.flip(base, 1) if flip else base
+            for t in tracks.values():
+                t.reset()
+            if paused:                                           # recompute for the frozen frame
+                for k in (("hog", "cnn") if mode == "both" else (mode,)):
+                    if k in tracks:
+                        tracks[k].update(crop)
+            status, status_until = f"model input {'mirrored (test)' if flip else 'camera view'}", now + 2.5
         elif key in (ord("p"), ord("P"), 32):
             paused = not paused
         elif key in (ord("s"), ord("S")):
@@ -250,6 +270,8 @@ def main():
     ap.add_argument("--smooth", type=int, default=5, help="average the display over this many frames (1 = off)")
     ap.add_argument("--min-conf", type=float, default=0.5, help="below this, the letter is shown orange with '?'")
     ap.add_argument("--threads", type=int, default=None, help="PyTorch CPU threads (default: PyTorch's choice)")
+    ap.add_argument("--flip-input", action="store_true",
+                    help="start with a mirrored model input, for comparison only (key M toggles)")
     ap.add_argument("--image", type=Path, help="predict one image file instead of opening the webcam")
     args = ap.parse_args()
 
