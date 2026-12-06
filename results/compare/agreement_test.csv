@@ -1,0 +1,5 @@
+,images
+Both correct,1339
+Only ResNet18 correct,475
+Only HOG + SVM correct,15
+Both wrong,43
