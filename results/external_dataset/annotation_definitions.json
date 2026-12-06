@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "annotation_date": "2026-12-06",
+  "annotation_basis": "assistant visual assessment of the candidate contact sheets and focused scene review",
+  "annotation_scope": "unchanged 300x300 candidate images; labels must be reassessed after a crop changes visible content",
+  "lighting": {
+    "normal": "Hand contours and pose details are adequately visible without clear severe exposure impairment. This describes visible image illumination, not measured room lighting.",
+    "dim": "Clearly reduced illumination visibly obscures pose details. Darker skin, a dark-looking hand, or a bright/dark background alone is insufficient evidence. No selected images could be confidently assigned this category.",
+    "uncertain": "Backlighting, shadow, or exposure makes a normal/dim interpretation ambiguous. Keep this group separate; do not treat it as dim."
+  },
+  "background": {
+    "plain": "Predominantly a continuous wall or unpatterned fabric, with minor texture, folds, shadows, or peripheral clothing permitted.",
+    "busy": "Clearly visible repeated patterns, lettering, or structured edges in the background, including the patterned curtains and decorative/lettered strips visible in reviewed images. Busy does not require multiple physical objects.",
+    "uncertain": "Image content does not support a confident plain/busy judgement. No current assignments required this category."
+  },
+  "letter_labels": "Retained from the publisher class folders and verified against the filenames. This is not an independent expert certification of ASL pose conventions.",
+  "review_scope": "All 1300 candidates were visually inspected on the selection contact sheets. P7 scene changes were rechecked on four focused sheets. Scene-consistent annotations were applied to the corresponding individual filenames.",
+  "limitations": [
+    "Condition labels are inferred image-appearance annotations, not publisher-provided or measured capture conditions.",
+    "Background/lighting and participant identity are confounded; comparisons are observational.",
+    "normal is adequate visible illumination, not confirmation of a normal-light recording setup.",
+    "No dim group is established; do not present the original four-condition experiment as completed.",
+    "Human second-review has not yet been performed.",
+    "Candidate membership and image bytes are unchanged. Final framing/crop policy is still pending."
+  ],
+  "source_doi": "10.17632/j4y5w2c8w9.1",
+  "source_url": "https://data.mendeley.com/datasets/j4y5w2c8w9/1"
+}

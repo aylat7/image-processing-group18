@@ -1,0 +1,160 @@
+{
+  "source": "/Users/sushantksah/Documents/cp467/image-processing-group18/ASL-HG American Sign Language Hand Gesture Image D/ASL_HG_36000/asl_dataset",
+  "seed": "cp467-aslhg-candidates-v1-20261206",
+  "screened_letter_images": 26000,
+  "candidate_count": 1300,
+  "source_status_counts": {
+    "available": 24040,
+    "candidate": 1300,
+    "excluded_exact_duplicate": 255,
+    "excluded_visual_review": 5,
+    "excluded_uncertain_participant_I_V_P5_P6": 400
+  },
+  "unique_source_files": 25544,
+  "candidate_class_counts": {
+    "A": 50,
+    "B": 50,
+    "C": 50,
+    "D": 50,
+    "E": 50,
+    "F": 50,
+    "G": 50,
+    "H": 50,
+    "I": 50,
+    "J": 50,
+    "K": 50,
+    "L": 50,
+    "M": 50,
+    "N": 50,
+    "O": 50,
+    "P": 50,
+    "Q": 50,
+    "R": 50,
+    "S": 50,
+    "T": 50,
+    "U": 50,
+    "V": 50,
+    "W": 50,
+    "X": 50,
+    "Y": 50,
+    "Z": 50
+  },
+  "candidate_participant_counts": {
+    "P1": 133,
+    "P2": 133,
+    "P3": 132,
+    "P4": 132,
+    "P5": 120,
+    "P6": 120,
+    "P7": 132,
+    "P8": 133,
+    "P9": 133,
+    "P10": 132
+  },
+  "candidate_paths_are_original_bytes": true,
+  "model_inference_used": false,
+  "candidates_are_not_frozen_final_test_set": true,
+  "condition_annotations": "Assigned in annotation version 1.0 from visible image appearance; uncertain cases retained.",
+  "selection_policy": "50 per letter, quota balanced over available participant IDs; separate ordinal segments; within-segment dHash diversity with deterministic SHA256 tie-break; no brightness or background exclusion; five documented manual visual replacements",
+  "review_status": "All 26000 letter images screened computationally; all 1300 candidates inspected on 26 contact sheets; suspect items and five replacements inspected at full resolution.",
+  "limitations": [
+    "Multiple images from the same participant/letter are correlated, not independent trials.",
+    "dHash is an appearance heuristic, not proof of independent captures.",
+    "Participant P5/P6 identity is unreliable for I and V; all 400 records omitted.",
+    "No signer expertise or full semantic ASL label certification is claimed.",
+    "Lighting/background coverage is observational, not experimentally controlled."
+  ],
+  "visual_replacements": [
+    {
+      "candidate_id": "H39",
+      "removed": "H/P8_H_777.jpg",
+      "replacement": "H/P8_H_750.jpg",
+      "reason": "severe motion blur; hand partly outside the image"
+    },
+    {
+      "candidate_id": "H40",
+      "removed": "H/P8_H_792.jpg",
+      "replacement": "H/P8_H_762.jpg",
+      "reason": "hand largely outside the image"
+    },
+    {
+      "candidate_id": "I35",
+      "removed": "I/P8_I_746.jpg",
+      "replacement": "I/P8_I_744.jpg",
+      "reason": "ambiguous held pose; little finger not clearly extended"
+    },
+    {
+      "candidate_id": "L18",
+      "removed": "L/P4_L_355.jpg",
+      "replacement": "L/P4_L_320.jpg",
+      "reason": "thumb tip meets image boundary; insufficient framing margin"
+    },
+    {
+      "candidate_id": "L20",
+      "removed": "L/P4_L_400.jpg",
+      "replacement": "L/P4_L_341.jpg",
+      "reason": "thumb tip clipped by image boundary"
+    }
+  ],
+  "full_resolution_visual_review_of_entire_corpus": false,
+  "source_doi": "10.17632/j4y5w2c8w9.1",
+  "source_license": "CC BY 4.0",
+  "reference_images": "26 original-source examples from asl_raw/<LETTER>/<LETTER>_250.jpg; reference_examples/ is NOT part of the candidate test set.",
+  "pending": [
+    "Agree on the final framing/crop policy before model evaluation.",
+    "Review source letter conventions/ambiguous cases with a knowledgeable signer where possible.",
+    "Freeze manifest and report independent held-pose J/Z results.",
+    "Integrate external_test_candidates with the comparison notebook only after approval of code changes.",
+    "Second-review uncertain condition labels and reassess annotations if cropping changes the visible image."
+  ],
+  "annotation_counts": {
+    "lighting": {
+      "normal": 1158,
+      "uncertain": 142
+    },
+    "background": {
+      "plain": 1132,
+      "busy": 168
+    },
+    "lighting_background": {
+      "normal/plain": 1122,
+      "normal/busy": 36,
+      "normal/uncertain": 0,
+      "dim/plain": 0,
+      "dim/busy": 0,
+      "dim/uncertain": 0,
+      "uncertain/plain": 10,
+      "uncertain/busy": 132,
+      "uncertain/uncertain": 0
+    },
+    "letter": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50,
+      "K": 50,
+      "L": 50,
+      "M": 50,
+      "N": 50,
+      "O": 50,
+      "P": 50,
+      "Q": 50,
+      "R": 50,
+      "S": 50,
+      "T": 50,
+      "U": 50,
+      "V": 50,
+      "W": 50,
+      "X": 50,
+      "Y": 50,
+      "Z": 50
+    }
+  },
+  "annotation_definitions": "annotation_definitions.json"
+}

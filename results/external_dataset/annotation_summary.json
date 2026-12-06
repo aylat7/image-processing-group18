@@ -1,0 +1,49 @@
+{
+  "lighting": {
+    "normal": 1158,
+    "uncertain": 142
+  },
+  "background": {
+    "plain": 1132,
+    "busy": 168
+  },
+  "lighting_background": {
+    "normal/plain": 1122,
+    "normal/busy": 36,
+    "normal/uncertain": 0,
+    "dim/plain": 0,
+    "dim/busy": 0,
+    "dim/uncertain": 0,
+    "uncertain/plain": 10,
+    "uncertain/busy": 132,
+    "uncertain/uncertain": 0
+  },
+  "letter": {
+    "A": 50,
+    "B": 50,
+    "C": 50,
+    "D": 50,
+    "E": 50,
+    "F": 50,
+    "G": 50,
+    "H": 50,
+    "I": 50,
+    "J": 50,
+    "K": 50,
+    "L": 50,
+    "M": 50,
+    "N": 50,
+    "O": 50,
+    "P": 50,
+    "Q": 50,
+    "R": 50,
+    "S": 50,
+    "T": 50,
+    "U": 50,
+    "V": 50,
+    "W": 50,
+    "X": 50,
+    "Y": 50,
+    "Z": 50
+  }
+}

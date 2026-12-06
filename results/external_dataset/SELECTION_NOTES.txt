@@ -1,0 +1,30 @@
+ASL-HG CANDIDATE SELECTION - 6 DECEMBER 2026
+
+Open review.html to see the pictures. Each letter has 50 candidate images, with a separate original-source example for comparison.
+
+WHAT WAS DONE
+All 26,000 A-Z images were decoded and checked with file hashes and image metrics. Digits 0-9 are outside the project class list and were not considered. All 1,300 shortlisted images were inspected on 26 contact sheets. Suspect images and replacements were inspected at full resolution. This was not a full-resolution manual review of every image in the corpus or an expert ASL label certification.
+
+SELECTION
+Fifty images per letter were selected with roughly balanced participant quotas. For the 24 letters other than I and V, there are five images per participant. For I and V, P5 and P6 were omitted because their files share exact duplicates under conflicting participant IDs; quotas were redistributed across the other eight IDs. Exact duplicate files were excluded. Within each participant/letter group, selection used separate filename-sequence segments and visual-hash diversity with a fixed deterministic tie-break. No brightness/background exclusion or model scores were used. Five manual replacements addressed severe blur, out-of-frame hands, an ambiguous held pose, and thumb clipping/margin.
+
+RAW COPIES
+The images/ directory contains unchanged copies of the selected originals. Their SHA256 hashes match the sources. No resizing, cropping, normalization, augmentation, background removal, or model inference has been performed. reference_examples/ contains 26 examples from the original dataset for visual comparison only; these are not in manifest.json and must not be included in the external test.
+
+COMPARISON TO THE ORIGINAL DATASET
+Many new images show more forearm/background and a smaller hand than the original-source examples. J, P, and Z show visible pose/orientation differences in the reviewed references. These differences should be documented, not removed to favour model accuracy. J/Z must be described as held poses, with the 24 static letters reported separately. Original-source examples are illustrative rather than a full survey of the original dataset.
+
+STILL REQUIRED
+1. Agree on and freeze the image framing/crop policy before predictions are examined. If cropping is used, preserve the complete hand with consistent margins and retain raw copies and crop coordinates.
+2. Check source letter conventions and resolve ambiguous labels where possible. Source folder labels are retained, not replaced by model predictions.
+3. Second-review the image-appearance annotations, particularly uncertain lighting. Reassess background and lighting if any crop changes the visible content. Do not force four equal condition groups. Lighting/background labels are now assigned in manifest.json, labels.csv and labels.xlsx. Definitions and counts are recorded in annotation_definitions.json and annotation_summary.json. Uncertain lighting is not dim.
+4. Freeze the selected manifest and run both models on the exact same images. Keep the selected test set out of all training/tuning.
+5. Complete the comparison notebook integration only after approval of project code changes. The candidate directory is not automatically loaded by the existing webcam-test code.
+
+INTERPRETATION
+This supports an external cross-dataset test. Background and lighting often covary with participant; condition comparisons are observational, not isolated causal tests. Many frames from the same person/letter remain visually similar and correlated. A count of 1,300 does not mean 1,300 independent captures. Consider per-participant results as well as pooled metrics, with the known identity limitations disclosed.
+
+PROVENANCE
+ASL-HG: Pranto et al. (2025), Mendeley Data V1, DOI 10.17632/j4y5w2c8w9.1, CC BY 4.0.
+Original reference examples: Images of ASL Alphabet Gestures V2, DOI 10.17632/48dg9vhmyk.2; asl_raw/<LETTER>/<LETTER>_250.jpg.
+selection_summary.json records the policy and five replacements. all_image_screening.jsonl records the screening outcome of all 26,000 letter images. manifest.json identifies the candidate images and pending annotation fields.
