@@ -1,0 +1,11 @@
+{
+  "n": 1040,
+  "people": [
+    "P2",
+    "P4"
+  ],
+  "image_hashes_and_dimensions_verified": true,
+  "person_and_source_and_output_hash_disjoint": true,
+  "no_source_overlap_with_earlier_1300_candidates": true,
+  "all_26_letters_40_each": true
+}

@@ -1,0 +1,69 @@
+{
+  "seed": 467,
+  "selection": "validation macro-F1; accuracy tie-break; then first declared candidate",
+  "train_people": [
+    "P1",
+    "P10",
+    "P3",
+    "P5",
+    "P6",
+    "P7"
+  ],
+  "validation_people": [
+    "P8",
+    "P9"
+  ],
+  "reserved_test_people": [
+    "P2",
+    "P4"
+  ],
+  "stages": [
+    "HOG geometry at RBF C10 gamma scale",
+    "C=[.1,1,10,100], gamma multipliers [.25,1,4] at selected geometry",
+    "sqrt and CLAHE preprocessing at selected settings",
+    "training-only standard scaling",
+    "one additional deterministic affine augmentation per external training source",
+    "mix 52 original-training examples per letter, external sample weights 1 or 3"
+  ],
+  "geometry_candidates": [
+    {
+      "name": "hog64_b3",
+      "size": 64,
+      "cell": 8,
+      "block": 3
+    },
+    {
+      "name": "hog64_b2",
+      "size": 64,
+      "cell": 8,
+      "block": 2
+    },
+    {
+      "name": "hog96_c12",
+      "size": 96,
+      "cell": 12,
+      "block": 3
+    },
+    {
+      "name": "hog96_c8",
+      "size": 96,
+      "cell": 8,
+      "block": 2
+    }
+  ],
+  "fit": "training only; validation never refitted into final artifact",
+  "no_test_access": true,
+  "crop_policy": "padded_close_5pct_v1",
+  "train_zip_sha256": "abc35b1c108e9b0c50e1ac73f12dd6ef4e6c0998cc5952aefa072ecc398e9d3c",
+  "csv_sha256": {
+    "train": "48fdc0978e16b8c5288531d601d1e20df23dd73a5a8100c9a1d79fef1ba902f1",
+    "val": "8ed2d4c8816ade726df4165e2fdba4f37a2990556f6adb7161cbab68255fc466"
+  },
+  "env": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "skimage": "0.26.0",
+    "cv2": "5.1.0"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "model_sha256": "6b002a1272eaa4f7fa687faacc662018e2b813bc4dc802f92431a1010f8a3045",
+  "selection": {
+    "trial": 19,
+    "stage": "augmentation",
+    "config": {
+      "spec": {
+        "name": "hog96_c12_sqrt",
+        "size": 96,
+        "cell": 12,
+        "block": 3,
+        "sqrt": true
+      },
+      "C": 10,
+      "gamma_multiplier": 0.25,
+      "scaled": false,
+      "augmentation": true,
+      "original_mix": false,
+      "external_weight": 1.0,
+      "reference": null
+    },
+    "accuracy": 0.8076923076923077,
+    "macro_f1": 0.7989142123579405,
+    "n": 1040,
+    "seconds": 21.726183499999024,
+    "by_participant": {
+      "P8": {
+        "accuracy": 0.7442307692307693,
+        "macro_f1": 0.6911535476369989,
+        "n": 520
+      },
+      "P9": {
+        "accuracy": 0.8711538461538462,
+        "macro_f1": 0.8394715118853049,
+        "n": 520
+      }
+    }
+  },
+  "train_csv_sha256": "48fdc0978e16b8c5288531d601d1e20df23dd73a5a8100c9a1d79fef1ba902f1",
+  "val_csv_sha256": "8ed2d4c8816ade726df4165e2fdba4f37a2990556f6adb7161cbab68255fc466",
+  "test_archive_opened": false,
+  "utc": "2026-12-07T03:23:51.504267+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "train": 3120,
+    "val": 1040
+  },
+  "people": {
+    "train": [
+      "P1",
+      "P10",
+      "P3",
+      "P5",
+      "P6",
+      "P7"
+    ],
+    "val": [
+      "P8",
+      "P9"
+    ]
+  },
+  "image_hashes_verified": true,
+  "source_and_image_hashes_unique_and_disjoint": true,
+  "all_images_300_square": true,
+  "omitted_P5_P6_I_V_verified": true,
+  "test_archive_opened": false
+}

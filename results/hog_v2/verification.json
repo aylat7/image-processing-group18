@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "test_opened_after_model_freeze": true,
+  "all_1040_images_scored_for_each_of_four_models": true,
+  "manual_metrics_match": true,
+  "all_batch_predictions_match_single_row_predict": true,
+  "portable_image_api_verified": true,
+  "artifact_unchanged_after_test": true,
+  "source_hash_and_person_overlap_checks_passed": true,
+  "training_or_tuning_after_test": false
+}

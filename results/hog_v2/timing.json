@@ -1,0 +1,20 @@
+{
+  "original_tuned_rbf": {
+    "n": 100,
+    "threads": 1,
+    "disk_decode_included": false,
+    "preprocessing_included": true,
+    "mean_ms": 18.217149000083737,
+    "median_ms": 17.653249997238163,
+    "p95_ms": 20.524015000773943
+  },
+  "v2_selected": {
+    "n": 100,
+    "threads": 1,
+    "disk_decode_included": false,
+    "preprocessing_included": true,
+    "mean_ms": 17.130591999884928,
+    "median_ms": 19.89895000042452,
+    "p95_ms": 22.494040001765825
+  }
+}
