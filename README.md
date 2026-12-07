@@ -16,6 +16,31 @@ Dataset test split (1,872 images, 72 per letter). Settings were chosen on the va
 | HOG + linear SVM (C = 0.1) | 0.723 | 0.717 | 72.0% |
 | ResNet18 (fine-tuned) | 0.969 | 0.969 | 97.3% |
 
+When the two models disagree, ResNet18 is right 97% of the time (475 of 490 images): it corrects
+475 of HOG + SVM's 518 errors and adds only 15 of its own.
+
+### External test: 1,300 ASL-HG images, both models
+1,300 images from a second public dataset ([ASL-HG](https://doi.org/10.17632/j4y5w2c8w9.1): 10 signers,
+50 per letter), used **as provided, without cropping**, and never used for training or tuning.
+
+| Model | Accuracy | Macro-F1 | 24 static letters | J and Z |
+|---|---|---|---|---|
+| HOG + linear SVM | 5.5% | 0.052 | 5.9% | 1.0% |
+| ResNet18 | 55.8% | 0.513 | 60.4% | 0.0% |
+
+ResNet18 transfers far better; HOG + SVM falls to near chance (3.8%). The hands are smaller and framed
+differently from the training photos, which is the main cause of the drop. Lighting and background
+vary together with the signer, so the per-condition results do not isolate their effect. Full tables
+(by condition, by signer, top confusions) are in [`notebooks/4_compare.ipynb`](notebooks/4_compare.ipynb).
+
+### CPU time per image
+One image at a time over 300 test images (Apple MacBook Air, arm64, 4 PyTorch threads).
+
+| Model | Preprocessing | Inference | Total | Images / s |
+|---|---|---|---|---|
+| HOG + linear SVM | 1.07 ms | 0.09 ms | 1.16 ms | 862 |
+| ResNet18 | 2.02 ms | 17.49 ms | 19.51 ms | 51 |
+
 ### HOG V2: separate ASL-HG reserved test
 
 The V2 model scored **86.54% accuracy (900/1,040)** and **0.8557 macro-F1**, compared with 51.25% for the original tuned RBF model on the same reserved images. Validation accuracy was 80.77%. Training, validation and test participants were separate; the model was frozen before test release.
@@ -47,14 +72,18 @@ Download the model to `models/hog_svm_v2_padded_close.joblib`, install `requirem
 │   ├── 1_prepare_data.ipynb   # inspect dataset, make subset + splits
 │   ├── 2_hog_svm.ipynb        # HOG baseline + V2 results
 │   ├── 3_resnet18.ipynb       # ResNet18 fine-tuning
-│   └── 4_compare.ipynb        # metrics, confusion matrices, timing
+│   └── 4_compare.ipynb        # both models: dataset test, external test, timing
 ├── app/                   # run locally
 │   ├── capture.py             # collect + label our own webcam images
 │   ├── webcam_app.py          # live demo
 │   ├── predictors.py          # loads both models (used by the app and the benchmark)
 │   └── benchmark.py           # CPU time per image for both models
+├── scripts/               # HOG V2 training and evaluation (see docs/HOG_V2.md)
+├── docs/                  # HOG V2 documentation
 ├── models/                # hog_svm.joblib, resnet18.pt (from Drive, not in git)
 ├── results/               # figures and tables for the reports
+│   ├── compare/               # 4_compare outputs: metrics, confusions, agreement, timing
+│   └── figures/               # report figures (dataset samples, preprocessing)
 └── data/                  # images on Google Drive, not in git (see data/README.md)
 ```
 
@@ -70,7 +99,7 @@ Download the model to `models/hog_svm_v2_padded_close.joblib`, install `requirem
 | Record webcam images | `python app/capture.py ...` | local | `data/webcam_train/`, `data/webcam_test/` |
 | Live demo | `python app/webcam_app.py` | local | — |
 | CPU timing | `python app/benchmark.py` | local | `results/timing/` |
-| Compare both models | `notebooks/4_compare.ipynb` | local | `results/figures/` |
+| Compare both models | `notebooks/4_compare.ipynb` | Colab or local | `results/compare/` |
 
 The trained models are on the shared Drive, not in git. Download them into `models/` before running the app.
 
@@ -138,6 +167,23 @@ python app/benchmark.py --tag <your_laptop>    # 300 test images, one at a time
 ```
 Writes `results/timing/cpu_timing_<tag>.json` (summary + machine info) and `.csv` (every image).
 Run both models on the same laptop so the times are comparable.
+
+### Compare both models (`4_compare.ipynb`)
+Runs the two trained models on the dataset test split and the 1,300-image external test, and builds
+the timing and summary tables. Outputs go to `results/compare/`.
+
+| | Models read from | External test images read from |
+|---|---|---|
+| Colab | shared Drive `image-processing-group18/models/` | shared Drive `image-processing-group18/external_test_candidates/` |
+| Local | `models/` | `data/external_test/` (unzip the Drive folder there, so `data/external_test/labels.csv` exists) |
+
+On Colab, pick **Runtime → Change runtime type → T4 GPU** first: ResNet18 then runs on the GPU
+(results are identical, only faster). Run time is about 10 minutes, mostly reading the external
+images from Drive. CPU speed is measured separately by `app/benchmark.py`; every
+`results/timing/cpu_timing_*.json` is added to the timing table automatically.
+
+If the setup cell fails at `git pull`, Colab's copy of the repo is out of date: run
+`!rm -rf /content/image-processing-group18` and **Run all** again.
 
 ## Rules
 1. Original-model preprocessing goes through `common.py`. V2 uses its saved `image_spec` through `hog_v2.py` and the optional `hog_v2_app.py` adapter.
