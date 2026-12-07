@@ -55,15 +55,6 @@ These are offline external images. New webcam trials and V2 app integration were
 
 Download the model to `models/hog_svm_v2_padded_close.joblib`, install `requirements-hog-v2.txt`, then run `python hog_v2.py prepared_crop.png --model models/hog_svm_v2_padded_close.joblib`. Input must contain the full hand with a 5% margin, aspect ratio preserved, centered on white 300 × 300 padding.
 
-## Team
-| Member | Role |
-|---|---|
-| Ayla Topuz | Setup & Webcam App |
-| Ryan Tran | Dataset Prep & HOG + SVM |
-| Amrit Arora | ResNet18 (CNN) |
-| Sushant Sah | Webcam Data Collection |
-| Roneet Topiwala | Evaluation & Report |
-
 ## Structure
 ```
 ├── common.py              # class list, settings, preprocessing. Used by EVERYTHING
