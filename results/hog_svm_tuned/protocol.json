@@ -1,0 +1,167 @@
+{
+  "seed": 467,
+  "selection": "validation macro-F1; first declared candidate wins exact ties",
+  "search": "staged: HOG geometry at linear C=.1; then C/kernel/class_weight at winning geometry",
+  "hog_grid": [
+    {
+      "orientations": 9,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys"
+    },
+    {
+      "orientations": 9,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "cells_per_block": [
+        3,
+        3
+      ],
+      "block_norm": "L2-Hys"
+    },
+    {
+      "orientations": 9,
+      "pixels_per_cell": [
+        16,
+        16
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys"
+    },
+    {
+      "orientations": 9,
+      "pixels_per_cell": [
+        16,
+        16
+      ],
+      "cells_per_block": [
+        3,
+        3
+      ],
+      "block_norm": "L2-Hys"
+    },
+    {
+      "orientations": 12,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys"
+    },
+    {
+      "orientations": 12,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "cells_per_block": [
+        3,
+        3
+      ],
+      "block_norm": "L2-Hys"
+    },
+    {
+      "orientations": 12,
+      "pixels_per_cell": [
+        16,
+        16
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys"
+    },
+    {
+      "orientations": 12,
+      "pixels_per_cell": [
+        16,
+        16
+      ],
+      "cells_per_block": [
+        3,
+        3
+      ],
+      "block_norm": "L2-Hys"
+    }
+  ],
+  "C_grid": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "kernels": [
+    "linear",
+    "rbf"
+  ],
+  "class_weights": [
+    null,
+    "balanced"
+  ],
+  "rbf_gamma": "scale",
+  "scaler": "none (shared HOG block normalization only)",
+  "final_fit": "train only, no train+val refit",
+  "audit": {
+    "cross_split_duplicates": [
+      {
+        "split_a": "train",
+        "split_b": "test",
+        "sha256": "02b8b2082dfcdeed04704275ab843352eda8c58c325963af1bff3288bab9c0bb",
+        "paths_a": [
+          "raw/asl_raw/W/W_1000.jpg"
+        ],
+        "paths_b": [
+          "raw/asl_raw/W/W_501.jpg"
+        ]
+      }
+    ],
+    "removed_train_paths": [
+      "raw/asl_raw/W/W_1000.jpg"
+    ],
+    "policy": "remove train copies of validation/test images; shared CSVs unchanged",
+    "source_counts": {
+      "train": 8892,
+      "val": 1872,
+      "test": 1872
+    },
+    "effective_counts": {
+      "train": 8891,
+      "val": 1872,
+      "test": 1872
+    }
+  },
+  "split_sha256": {
+    "train": "990ea7fd5d2cd50684b8168c3a5018d497ce5cec99878499f599f5cec9bb3c43",
+    "val": "48aa02c2fcbc8a808271ef6935ba8172e4608adad47b50533f0a32cab6a68188",
+    "test": "de7bfed558de6548f5050b3c4826d1bafef7f460af47abab2e739641c41f49b4"
+  },
+  "fingerprint": {
+    "train": "70c3a7f9b4fa60a9db42543b7611f861bac7a43734c33f168a101cbb5619ffbd",
+    "val": "a7af7847ee0da0ddeca49708e45742779e51d400ee47d3105b7e52a124cc2129",
+    "test": "9cc9a04667a985bca3b47efcac932c851cafa0b573275d85e88c525f799aa242"
+  },
+  "preprocessing": "common.preprocess_hog, white padding retained",
+  "env": {
+    "python": "3.12.14",
+    "sklearn": "1.9.1",
+    "skimage": "0.26.0",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "rbf_decision_rule": "ovr argmax, break_ties=True, matching app score ranking"
+}
