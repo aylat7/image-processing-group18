@@ -1,12 +1,12 @@
 # ASL Alphabet Recognition: HOG + SVM vs. ResNet18
-CP467 Image Processing & Recognition Â· Group 18
+CP467 Image Processing & Recognition · Group 18
 
 We classify the 26 ASL letters from single hand images. The project compares a classical pipeline
 (HOG features + linear SVM) with a fine-tuned ResNet18 CNN on accuracy, errors and speed, using the
 public dataset and a separate participant-disjoint ASL-HG crop dataset.
 J and Z use the held end pose of each letter.
 
-**Train on Google Colab â†’ export weights â†’ run the webcam app locally.**
+**Train on Google Colab → export weights → run the webcam app locally.**
 
 ## Results so far
 Dataset test split (1,872 images, 72 per letter). Settings were chosen on the validation split only.
@@ -28,7 +28,7 @@ These are offline external images. New webcam trials and V2 app integration were
 - Frozen V2 model on Drive (available from the team’s shared Drive)
 - Full model and results handoff (available from the team’s shared Drive)
 
-Download the model to `models/hog_svm_v2_padded_close.joblib`, install `requirements-hog-v2.txt`, then run `python hog_v2.py prepared_crop.png --model models/hog_svm_v2_padded_close.joblib`. Input must contain the full hand with a 5% margin, aspect ratio preserved, centered on white 300 Ã— 300 padding.
+Download the model to `models/hog_svm_v2_padded_close.joblib`, install `requirements-hog-v2.txt`, then run `python hog_v2.py prepared_crop.png --model models/hog_svm_v2_padded_close.joblib`. Input must contain the full hand with a 5% margin, aspect ratio preserved, centered on white 300 × 300 padding.
 
 ## Team
 | Member | Role |
@@ -41,21 +41,21 @@ Download the model to `models/hog_svm_v2_padded_close.joblib`, install `requirem
 
 ## Structure
 ```
-â”œâ”€â”€ common.py              # class list, settings, preprocessing. Used by EVERYTHING
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ notebooks/             # run on Colab
-â”‚   â”œâ”€â”€ 1_prepare_data.ipynb   # inspect dataset, make subset + splits
-â”‚   â”œâ”€â”€ 2_hog_svm.ipynb        # HOG baseline + V2 results
-â”‚   â”œâ”€â”€ 3_resnet18.ipynb       # ResNet18 fine-tuning
-â”‚   â””â”€â”€ 4_compare.ipynb        # metrics, confusion matrices, timing
-â”œâ”€â”€ app/                   # run locally
-â”‚   â”œâ”€â”€ capture.py             # collect + label our own webcam images
-â”‚   â”œâ”€â”€ webcam_app.py          # live demo
-â”‚   â”œâ”€â”€ predictors.py          # loads both models (used by the app and the benchmark)
-â”‚   â””â”€â”€ benchmark.py           # CPU time per image for both models
-â”œâ”€â”€ models/                # hog_svm.joblib, resnet18.pt (from Drive, not in git)
-â”œâ”€â”€ results/               # figures and tables for the reports
-â””â”€â”€ data/                  # images on Google Drive, not in git (see data/README.md)
+├── common.py              # class list, settings, preprocessing. Used by EVERYTHING
+├── requirements.txt
+├── notebooks/             # run on Colab
+│   ├── 1_prepare_data.ipynb   # inspect dataset, make subset + splits
+│   ├── 2_hog_svm.ipynb        # HOG baseline + V2 results
+│   ├── 3_resnet18.ipynb       # ResNet18 fine-tuning
+│   └── 4_compare.ipynb        # metrics, confusion matrices, timing
+├── app/                   # run locally
+│   ├── capture.py             # collect + label our own webcam images
+│   ├── webcam_app.py          # live demo
+│   ├── predictors.py          # loads both models (used by the app and the benchmark)
+│   └── benchmark.py           # CPU time per image for both models
+├── models/                # hog_svm.joblib, resnet18.pt (from Drive, not in git)
+├── results/               # figures and tables for the reports
+└── data/                  # images on Google Drive, not in git (see data/README.md)
 ```
 
 ## How to run
@@ -68,7 +68,7 @@ Download the model to `models/hog_svm_v2_padded_close.joblib`, install `requirem
 | Train HOG + SVM V2 | `scripts/train_hog_v2.py` (see `docs/HOG_V2.md`) | local | New frozen experiment |
 | Train ResNet18 | `notebooks/3_resnet18.ipynb` (T4 GPU) | Colab | `models/resnet18.pt` |
 | Record webcam images | `python app/capture.py ...` | local | `data/webcam_train/`, `data/webcam_test/` |
-| Live demo | `python app/webcam_app.py` | local | â€” |
+| Live demo | `python app/webcam_app.py` | local | — |
 | CPU timing | `python app/benchmark.py` | local | `results/timing/` |
 | Compare both models | `notebooks/4_compare.ipynb` | local | `results/figures/` |
 
@@ -77,23 +77,23 @@ The trained models are on the shared Drive, not in git. Download them into `mode
 ### Option A: Google Colab (training)
 One-time setup:
 1. Get access to the shared Google Drive folder **`image-processing-group18`**. It contains `asl_raw.zip`.
-2. In Google Drive, right-click that folder â†’ **Organize â†’ Add shortcut â†’ My Drive**.
+2. In Google Drive, right-click that folder → **Organize → Add shortcut → My Drive**.
    (The notebooks look for it at `/content/drive/MyDrive/image-processing-group18`.)
 
 Every time:
-1. Go to [colab.research.google.com](https://colab.research.google.com) â†’ **File â†’ Open notebook â†’ GitHub** â†’ enter `aylat7/image-processing-group18` â†’ pick a notebook.
-2. For `3_resnet18.ipynb`: **Runtime â†’ Change runtime type â†’ T4 GPU**.
-3. **Runtime â†’ Run all**, and allow Google Drive access when asked.
+1. Go to [colab.research.google.com](https://colab.research.google.com) → **File → Open notebook → GitHub** → enter `aylat7/image-processing-group18` → pick a notebook.
+2. For `3_resnet18.ipynb`: **Runtime → Change runtime type → T4 GPU**.
+3. **Runtime → Run all**, and allow Google Drive access when asked.
 
 The first cell does everything else: mounts Drive, clones/pulls this repo, installs the pinned packages
 and unzips the dataset to Colab's local disk.
 
 > **Private repo?** Colab can't clone it without a token. Create a GitHub personal access token
-> (Settings â†’ Developer settings â†’ Tokens, read access to this repo) and in the setup cell change the
+> (Settings → Developer settings → Tokens, read access to this repo) and in the setup cell change the
 > URL to `https://<TOKEN>@github.com/aylat7/image-processing-group18.git`. **Don't commit your token.**
 
 > **Saving work from Colab:** changes made in Colab are lost when the session ends. Use
-> **File â†’ Save a copy in GitHub**, or download the notebook and commit it locally.
+> **File → Save a copy in GitHub**, or download the notebook and commit it locally.
 
 ### Option B: Local (webcam app, quick checks)
 One-time setup:
@@ -112,9 +112,9 @@ Every time:
 ```bash
 cd image-processing-group18
 source .venv/bin/activate
-jupyter notebook                   # opens in your browser â†’ notebooks/ â†’ open one â†’ Run â†’ Run All Cells
+jupyter notebook                   # opens in your browser → notebooks/ → open one → Run → Run All Cells
 ```
-Or in **VS Code**: open the folder, open a notebook, **Select Kernel â†’ `.venv`**, then **Run All**.
+Or in **VS Code**: open the folder, open a notebook, **Select Kernel → `.venv`**, then **Run All**.
 
 ### Webcam app
 Put your hand inside the green box so it fills it. Runs whichever models are in `models/`.
@@ -126,10 +126,10 @@ python app/webcam_app.py --camera 1      # if the wrong camera opens
 The preview is mirrored like a selfie, but the models see the camera's own (unmirrored) view,
 because the dataset photos are unmirrored. `capture.py` saves crops the same way.
 
-Keys: **1** HOG + SVM Â· **2** ResNet18 Â· **B** both Â· **M** show the models a mirrored crop (comparison only) Â·
-**P** pause Â· **S** screenshot to `results/figures/` Â· **ESC** quit.
+Keys: **1** HOG + SVM · **2** ResNet18 · **B** both · **M** show the models a mirrored crop (comparison only) ·
+**P** pause · **S** screenshot to `results/figures/` · **ESC** quit.
 HOG + SVM shows a score, not a probability, because the linear SVM is not calibrated.
-On macOS, allow camera access for Terminal / VS Code in System Settings â†’ Privacy & Security â†’ Camera.
+On macOS, allow camera access for Terminal / VS Code in System Settings → Privacy & Security → Camera.
 
 ### CPU timing
 Needs the dataset in `data/raw/asl_raw/` (see above).
