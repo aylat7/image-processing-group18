@@ -1,0 +1,82 @@
+{
+  "dataset": "ASL-HG padded_close V2",
+  "prepared_by": "Sushant Sah, CP467 Group 18",
+  "source_title": "ASL-HG: American Sign Language Hand Gesture Image Dataset",
+  "source_creators": [
+    "Md. Famidul Islam Pranto",
+    "Md. Rifatul Islam",
+    "Md. Ali Akbor",
+    "Nabonita Ghosh",
+    "Md. Rahatun Alam",
+    "Sudipto Chaki",
+    "Md Masudul Islam"
+  ],
+  "source_citation": "Pranto et al. (2025), Mendeley Data, V1, doi:10.17632/j4y5w2c8w9.1",
+  "source_doi": "10.17632/j4y5w2c8w9.1",
+  "source_url": "https://data.mendeley.com/datasets/j4y5w2c8w9/1",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_variant": "Publisher raw asl_dataset images; publisher processed counterparts used only to locate hand rectangles",
+  "changes_to_source": "Selected subset; rectangular full-hand crop with 5% margin per side, clamped to source boundaries; aspect-preserving resize and centered white padding to 300x300 PNG; original background pixels retained",
+  "crop_policy": "padded_close_5pct_v1",
+  "output_size": [
+    300,
+    300
+  ],
+  "image_format": "PNG",
+  "resize_interpolation": {
+    "enlargement": "INTER_CUBIC",
+    "reduction": "INTER_AREA"
+  },
+  "coordinate_convention": "Raw image pixels: left/top inclusive; right/bottom exclusive; includes margin",
+  "source_labels_retained": true,
+  "labels_expert_certified": false,
+  "split_counts": {
+    "train": 3120,
+    "val": 1040,
+    "test": 1040
+  },
+  "split_participants": {
+    "train": [
+      "P1",
+      "P3",
+      "P5",
+      "P6",
+      "P7",
+      "P10"
+    ],
+    "val": [
+      "P8",
+      "P9"
+    ],
+    "test": [
+      "P2",
+      "P4"
+    ]
+  },
+  "excluded_identity_records": "All P5/P6 I and V",
+  "pilot_participants_training_only": true,
+  "test_source_overlap_with_earlier_1300_candidates": 0,
+  "source_scene_group_annotation": "Coarse raw-capture scene descriptor; crop conditions not independently reannotated",
+  "encoder_environment": {
+    "python": "3.13.3",
+    "opencv": "5.0.0",
+    "numpy": "2.4.4",
+    "png_build": [
+      "PNG:                         build (ver 1.6.57)"
+    ]
+  },
+  "metadata_sha256": {
+    "label_map.json": "5bd5f98b105afa08aac4fb98efec50d763afc145611938b459f9a87afbe3f024",
+    "crops.csv": "8076f4e5fc77ace89e739c0142bd6b24c21bab32fc147ce457319555aac36d1e",
+    "splits/train.csv": "48fdc0978e16b8c5288531d601d1e20df23dd73a5a8100c9a1d79fef1ba902f1",
+    "splits/val.csv": "8ed2d4c8816ade726df4165e2fdba4f37a2990556f6adb7161cbab68255fc466",
+    "splits/test.csv": "9e0b00bf8ccadbc3d2ce13d44ec435a5a9de6f96f1ddff35ea167ff408c8b673"
+  },
+  "drive_archives": {
+    "train": "external_train.zip",
+    "val": "external_validation.zip",
+    "test": "external_test.zip"
+  },
+  "historical_experiment": "results/hog_v2/FROZEN.json and TEST_RELEASED.json refer to the completed run and original handoff archive hashes; repackaging did not change image bytes or split CSVs"
+}

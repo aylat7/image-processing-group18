@@ -1,0 +1,3 @@
+data/aslhg_padded_close_v2/splits/*.csv -text
+data/aslhg_padded_close_v2/crops.csv -text
+data/aslhg_padded_close_v2/label_map.json -text

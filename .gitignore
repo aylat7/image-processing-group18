@@ -4,6 +4,18 @@ data/*
 # Split CSVs are small and everyone must use the same ones, so they ARE tracked
 !data/splits/
 
+# Reproduction inputs for the final external dataset; images and audits stay local.
+!data/aslhg_padded_close_v2/
+data/aslhg_padded_close_v2/*
+!data/aslhg_padded_close_v2/splits/
+data/aslhg_padded_close_v2/splits/*
+!data/aslhg_padded_close_v2/splits/train.csv
+!data/aslhg_padded_close_v2/splits/val.csv
+!data/aslhg_padded_close_v2/splits/test.csv
+!data/aslhg_padded_close_v2/label_map.json
+!data/aslhg_padded_close_v2/crops.csv
+!data/aslhg_padded_close_v2/source.json
+
 # Trained models are shared through Drive (too large for git)
 models/*
 !models/.gitkeep
