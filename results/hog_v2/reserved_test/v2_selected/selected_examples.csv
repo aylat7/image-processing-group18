@@ -1,0 +1,13 @@
+path,true,pred,margin_gap,correct
+images/test/L/P4_L_329.png,L,L,3.026436464564668,True
+images/test/Y/P4_Y_340.png,Y,Y,2.012462002724689,True
+images/test/A/P4_A_386.png,A,A,2.0086166206182057,True
+images/test/W/P4_W_331.png,W,W,2.007033370845555,True
+images/test/C/P4_C_313.png,C,C,2.005654276935033,True
+images/test/G/P2_G_199.png,G,G,2.0049952808577096,True
+images/test/U/P2_U_133.png,U,R,2.0006619814986486,False
+images/test/M/P4_M_396.png,M,E,1.0119279969939328,False
+images/test/V/P4_V_379.png,V,U,1.007069135547944,False
+images/test/A/P2_A_176.png,A,T,1.0050953083309189,False
+images/test/Z/P2_Z_127.png,Z,R,1.0040478016304668,False
+images/test/Z/P4_Z_398.png,Z,X,1.0033137384302009,False
